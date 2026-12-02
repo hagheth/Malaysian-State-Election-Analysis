@@ -41,16 +41,6 @@ Each state has its own `.pbix` report with 4 pages:
 
 ---
 
-## Key Findings — Melaka
-
-- **BN** retained all 21 seats; majority sizes grew significantly
-- **PN** gained 2 seats (N.11 Sungai Udang, N.13 Paya Rumput) — flipped from BN with ~40% BN vote drop
-- **PH** lost 1 seat (N.17 Bukit Katil) to PN; retained 4 seats
-- **3 seats changed hands** — all driven by BERSATU leaving PN and contesting as BEBAS
-- Voter roll grew by **192,502 (+38.9%)** between 2021 and 2026 due to Undi18
-
----
-
 ## Project Structure
 
 ```
