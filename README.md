@@ -54,7 +54,15 @@ Each state has its own `.pbix` report with 4 pages:
 │   ├── PN.png
 │   └── BEBAS.png
 ├── csv/
-│   └── mlk/
+│   ├── mlk/
+│   │   ├── v_seat_results.csv
+│   │   ├── v_swing.csv
+│   │   └── v_voter_demog.csv
+│   ├── nsn/
+│   │   ├── v_seat_results.csv
+│   │   ├── v_swing.csv
+│   │   └── v_voter_demog.csv
+│   └── jhr/
 │       ├── v_seat_results.csv
 │       ├── v_swing.csv
 │       └── v_voter_demog.csv
@@ -82,14 +90,24 @@ Each database has 3 views: `v_seat_results`, `v_swing`, `v_voter_demog`
 
 ---
 
+## Opening the Reports (No MySQL Required)
+
+All three `.pbix` files read from the exported CSV files in the `csv/` folder — **no MySQL installation needed**. Simply open the `.pbix` file in Power BI Desktop and it will load data from the CSVs directly.
+
+If you move the files to a different folder, update the file path in Power BI: **Transform data → Applied Steps → Source → edit path**.
+
+---
+
 ## Recent Updates
 
+- All Power BI reports switched from MySQL to CSV data source (shareable without MySQL)
 - Added Negeri Sembilan and Johor analysis (SQL, ETL, Power BI)
+- Exported views to `csv/nsn/` and `csv/jhr/` for offline sharing
 - Added BEBAS coalition logo (300×200 PNG)
 - `v_swing` includes winner name, party, coalition logos, majority %
 - `v_voter_demog` age groups: 18-21 · 22-30 · 31-40 · 41-50 · 51-60 · 61+
 - DUN Detail drillthrough page added to all reports
-- Large CSV files moved out of git tracking
+- Large raw voter roll CSVs excluded from git tracking
 
 ---
 
