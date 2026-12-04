@@ -11,6 +11,7 @@ Edit the DB_CONFIG section below with your MySQL credentials.
 """
 
 import csv
+import os
 import mysql.connector
 from mysql.connector import Error
 from datetime import datetime
@@ -20,7 +21,7 @@ DB_CONFIG = {
     "host":     "localhost",
     "port":     3306,
     "user":     "root",          # change if different
-    "password": "Harith050604", # change to your MySQL password
+    "password": os.environ.get("MYSQL_PASSWORD", ""),  # set MYSQL_PASSWORD before running
     "database": "prn_melaka",
     "charset":  "utf8mb4",
 }

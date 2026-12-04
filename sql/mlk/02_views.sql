@@ -149,3 +149,22 @@ SELECT
     COUNT(*)        AS voters
 FROM voter_roll_2026
 GROUP BY election_year, dun, ethnicity, ethnicity_order, sex, age_group;
+
+-- One row per candidate per election (SE-15 and SE-16), for the
+-- vote-share pie charts on the DUN Detail drillthrough page.
+CREATE OR REPLACE VIEW v_candidates AS
+SELECT
+    election,
+    YEAR(election_date) AS year,
+    seat,
+    candidate_name AS candidate,
+    CONCAT(COALESCE(NULLIF(name_on_ballot, ''), candidate_name), ' (', party, ')') AS candidate_label,
+    party,
+    coalition,
+    votes,
+    ROUND(votes_perc, 2) AS votes_pct,
+    result
+FROM election_results
+WHERE state = 'Melaka'
+  AND election IN ('SE-15', 'SE-16')
+ORDER BY year, seat, votes DESC;

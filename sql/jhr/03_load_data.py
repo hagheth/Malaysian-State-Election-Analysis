@@ -3,6 +3,7 @@ ETL Script: Load Johor PRN CSVs into MySQL
 """
 
 import csv
+import os
 import mysql.connector
 from mysql.connector import Error
 from datetime import datetime
@@ -11,7 +12,7 @@ DB_CONFIG = {
     "host":     "localhost",
     "port":     3306,
     "user":     "root",
-    "password": "Harith050604",
+    "password": os.environ.get("MYSQL_PASSWORD", ""),  # set MYSQL_PASSWORD before running
     "database": "prn_jhr",
     "charset":  "utf8mb4",
 }
