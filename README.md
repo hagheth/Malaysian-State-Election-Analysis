@@ -19,25 +19,21 @@ A data analysis project comparing state election results (PRN) across **Melaka**
 Each state has its own `.pbix` report with 4 main pages and 2 drillthrough pages. The screenshots below are from the Melaka report.
 
 ### Page 1 · Results Overview
-![Results Overview](screenshots/01_results_overview.png)
 - Cards: seats won in 2026 by BN, PH and PN
 - Slicer: filter by 2026 winning coalition
 - Clustered bar chart: seats won by coalition, SE-15 vs SE-16
 - Table: every DUN with the previous and 2026 winner (colour-coded by coalition), winner name and 2026 majority %
 
 ### Page 2 · Vote Swing Analysis
-![Vote Swing Analysis](screenshots/02_vote_swing.png)
 - Diverging bar chart: change in BN, PH and PN vote share per DUN, SE-15 → SE-16
 - Slicers: 2026 winning coalition and DUN
 
 ### Page 3 · Electorate Demographics
-![Electorate Demographics](screenshots/03_voter_demographics.png)
 - Cards: registered voters in the previous election and in 2026
 - Slicers: election year, DUN, age group and ethnicity
 - Stacked bar chart: registered voters by ethnicity for the 10 largest DUNs
 
 ### Page 4 · Electoral Segmentation (Map)
-![Electoral Segmentation](screenshots/04_electoral_segmentation.png)
 - Shape Map of every DUN, coloured by winning coalition, built from the TopoJSON files in `map/`
 - Year buttons switch the map between the previous election and 2026; the title follows the year
 - "Show flipped seats only" checkbox keeps only the seats that changed hands
