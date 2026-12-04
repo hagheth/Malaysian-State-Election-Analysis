@@ -16,43 +16,39 @@ A data analysis project comparing state election results (PRN) across **Melaka**
 
 ## Power BI Reports
 
-Each state has its own `.pbix` report with 6 pages:
+Each state has its own `.pbix` report with 4 main pages and 2 drillthrough pages. The screenshots below are from the Melaka report.
 
 ### Page 1 · Results Overview
-- Seat count cards by coalition (BN / PH / PN)
-- Coalition slicer (2026 Winner filter)
-- Clustered bar chart: Seats won by coalition (previous vs 2026)
-- Table: All DUN results with winner, majority %, and majority change
+![Results Overview](screenshots/01_results_overview.png)
+- Cards: seats won in 2026 by BN, PH and PN
+- Slicer: filter by 2026 winning coalition
+- Clustered bar chart: seats won by coalition, SE-15 vs SE-16
+- Table: every DUN with the previous and 2026 winner (colour-coded by coalition), winner name and 2026 majority %
 
 ### Page 2 · Vote Swing Analysis
-- Diverging bar chart: Coalition vote swing (BN / PH / PN) per DUN
-- Table: Seats that changed hands (flipped seats)
-- DUN slicer for seat-level filtering
+![Vote Swing Analysis](screenshots/02_vote_swing.png)
+- Diverging bar chart: change in BN, PH and PN vote share per DUN, SE-15 → SE-16
+- Slicers: 2026 winning coalition and DUN
 
 ### Page 3 · Electorate Demographics
-- Cards: Total registered voters (previous election vs 2026)
-- Bar chart: New young voters (18–21) by DUN — Top 10
-- Stacked bar: Registered voters by ethnicity per DUN — Top 10
+![Electorate Demographics](screenshots/03_voter_demographics.png)
+- Cards: registered voters in the previous election and in 2026
+- Slicers: election year, DUN, age group and ethnicity
+- Stacked bar chart: registered voters by ethnicity for the 10 largest DUNs
 
 ### Page 4 · Electoral Segmentation (Map)
+![Electoral Segmentation](screenshots/04_electoral_segmentation.png)
 - Shape Map of every DUN, coloured by winning coalition, built from the TopoJSON files in `map/`
-- Year buttons to switch the map between the previous election and 2026
-- "Show flipped seats only" checkbox to keep only seats that changed hands
-- Card: number of flipped seats
-- Title updates with the selected year
-- Tooltips: winner name, party and majority %
-- Right-click a seat to drill through to the detail pages
+- Year buttons switch the map between the previous election and 2026; the title follows the year
+- "Show flipped seats only" checkbox keeps only the seats that changed hands
+- Card: number of seats that flipped in 2026
+- Tooltips show the winner name, party and majority %
 
-### Page 5 · DUN Detail (Drillthrough)
-- Drillthrough from any seat in the table or on the map
-- Coalition logos (2021/2022/2023 vs 2026)
-- Winner name, party, majority %, vote swing bar chart
+### Drillthrough · Flip Detail
+Right-click a seat and choose **Drill through → Flip Detail** to compare the seat's two elections side by side: winner name, party, coalition logo, majority % and majority count for the previous election and for 2026.
 
-### Page 6 · Candidate Results (Drillthrough)
-- Drillthrough from any seat on the map; follows the year selected there
-- Card: election (SE-15 or SE-16)
-- Pie chart: vote share of each candidate
-- Table: candidate name, party, coalition and votes, with a total row
+### Drillthrough · Dun Detail
+Right-click a seat on the map and choose **Drill through → Dun Detail** to see every candidate in that seat. It follows the year selected on the map: an election card (SE-15 or SE-16), a pie chart of vote share by coalition, and a table of candidates with coalition, party and votes, plus a total.
 
 ---
 
@@ -63,6 +59,7 @@ Each state has its own `.pbix` report with 6 pages:
 ├── N9_State_Election.pbix
 ├── Johor_State_Election.pbix
 ├── peninsular_2018_dun.geojson   ← DUN boundaries for Peninsular Malaysia (2018)
+├── screenshots/                  ← report page screenshots used in this README
 ├── map/                          ← TopoJSON per state, for the Power BI Shape Map
 │   ├── mlk_dun.json
 │   ├── nsn_dun.json
@@ -144,7 +141,9 @@ If you move the files to a different folder, update the file path in Power BI: *
 
 - Added the Electoral Segmentation map page (Shape Map with year buttons and a flipped-seats checkbox)
 - Added `map/` TopoJSON files, converted from `peninsular_2018_dun.geojson`
-- Added the `v_candidates` view and a Candidate Results drillthrough page (vote-share pie, candidate table)
+- Added the `v_candidates` view and the Dun Detail drillthrough page (vote-share pie, candidate table)
+- Renamed the original DUN Detail drillthrough page to Flip Detail
+- Added page screenshots to this README
 - Load scripts now read the MySQL password from the `MYSQL_PASSWORD` environment variable
 - Fixed `.gitignore` (it was saved as UTF-16, which git cannot read) and excluded `dataset/`
 - All Power BI reports switched from MySQL to CSV data source (shareable without MySQL)
