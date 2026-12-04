@@ -55,7 +55,6 @@ Right-click a seat on the map and choose **Drill through → Dun Detail** to see
 ├── N9_State_Election.pbix
 ├── Johor_State_Election.pbix
 ├── peninsular_2018_dun.geojson   ← DUN boundaries for Peninsular Malaysia (2018)
-├── screenshots/                  ← report page screenshots used in this README
 ├── map/                          ← TopoJSON per state, for the Power BI Shape Map
 │   ├── mlk_dun.json
 │   ├── nsn_dun.json
